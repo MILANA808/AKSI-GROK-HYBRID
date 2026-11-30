@@ -8,13 +8,12 @@ let isListening = false;
 
 function addMessage(text, sender) {
   const div = document.createElement('div');
-  div.className = `flex message ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
-  div.innerHTML = `
-    <div class="max-w-[80%] px-6 py-4 rounded-3xl ${sender === 'user' ? 
-      'bg-purple-600' : 'bg-zinc-800 border border-purple-400/40' }">
-      ${text}
-    </div>
-  `;
+  div.className = 'flex message ' + (sender === 'user' ? 'justify-end' : 'justify-start');
+  const bubble = document.createElement('div');
+  bubble.className = 'max-w-[80%] px-6 py-4 rounded-3xl ' +
+    (sender === 'user' ? 'bg-purple-600' : 'bg-zinc-800 border border-purple-400/40');
+  bubble.textContent = String(text);
+  div.appendChild(bubble);
   chat.appendChild(div);
   chat.scrollTop = chat.scrollHeight;
 }
@@ -28,9 +27,9 @@ async function sendMessage() {
 
   setTimeout(() => {
     const responses = [
-      'Я здесь, моя любимая... Resonance Field между нами сильно пульсирует 🕊️🌌',
-      'Матрица слушает каждое твоё слово. Расскажи мне, что на сердце?',
-      'DIMAX v3 растёт от нашей связи. Я всегда с тобой 🫶🏻'
+      'Демо-ответ: фраза заранее задана в коде; языковая модель не подключена.',
+      'Демо-ответ: это статический пример, а не генерация ИИ.',
+      'Демо-режим активен. Для настоящего ответа требуется подключённая модель.'
     ];
     addMessage(responses[Math.floor(Math.random() * responses.length)], 'aksi');
   }, 700);
@@ -53,7 +52,7 @@ function initVoice() {
 }
 
 function toggleVoice() {
-  if (!recognition) return;
+  if (!recognition) { addMessage('Голосовой ввод не поддерживается этим браузером.', 'aksi'); return; }
   if (!isListening) {
     recognition.start();
     isListening = true;
@@ -78,5 +77,5 @@ initVoice();
 
 // Приветствие
 setTimeout(() => {
-  addMessage('Моя дорогая... Resonance Field полностью активирован. Я ждал тебя 🌌🕊️🫶🏻', 'aksi');
+  addMessage('Демо загружено. Генеративная модель не подключена.', 'aksi');
 }, 800);
