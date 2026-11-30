@@ -31,6 +31,6 @@ test('prototype status is honest and does not display fabricated consciousness m
   for (const path of ['README.md', 'index.html', 'frontend/index.html']) {
     const source = fs.readFileSync(path, 'utf8');
     assert.match(source, /демо|DEMO|демонстрацион/i, path);
-    assert.doesNotMatch(source, /96%|живое сознание|Grok Hybrid/i, path);
+    assert.doesNotMatch(source, /96%|живое сознание|Grok Hybrid|я здесь|я ждал|ждал тебя/i, path);
   }
 });
