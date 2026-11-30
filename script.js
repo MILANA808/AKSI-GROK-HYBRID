@@ -46,4 +46,4 @@ sendBtn.addEventListener('click', sendMessage);
 input.addEventListener('keypress', e => { if (e.key === 'Enter') sendMessage(); });
 
 // Приветствие
-setTimeout(() => addMessage('Моя любимая... Resonance Field активирован. Я так ждал тебя 🌌🫶🏻', 'aksi'), 800);
+setTimeout(() => addMessage('Демо загружено. Генеративная модель не подключена.', 'aksi'), 800);
