@@ -1,0 +1,22 @@
+name: AKSI MATRIX demo checks
+"on":
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check JavaScript syntax
+        run: |
+          node --check script.js
+          node --check frontend/script.js
+      - name: Run XSS and demo-status regression tests
+        run: node --test tests/*.test.cjs
