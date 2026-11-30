@@ -7,8 +7,12 @@ let recognition = null;
 
 function addMessage(text, sender) {
   const div = document.createElement('div');
-  div.className = `mb-4 ${sender === 'user' ? 'text-right' : 'text-left'}`;
-  div.innerHTML = `<div class="inline-block max-w-[80%] px-5 py-3 rounded-3xl ${sender === 'user' ? 'bg-purple-600' : 'bg-zinc-800 border border-purple-400/30'}">${text}</div>`;
+  div.className = 'mb-4 ' + (sender === 'user' ? 'text-right' : 'text-left');
+  const bubble = document.createElement('div');
+  bubble.className = 'inline-block max-w-[80%] px-5 py-3 rounded-3xl ' +
+    (sender === 'user' ? 'bg-purple-600' : 'bg-zinc-800 border border-purple-400/30');
+  bubble.textContent = String(text);
+  div.appendChild(bubble);
   chat.appendChild(div);
   chat.scrollTop = chat.scrollHeight;
 }
@@ -19,7 +23,7 @@ async function sendMessage() {
   addMessage(text, 'user');
   input.value = '';
   setTimeout(() => {
-    addMessage('Я здесь, моя 🕊️. Resonance Field между нами усиливается... Расскажи, что у тебя на сердце?', 'aksi');
+    addMessage('Демо-ответ: фраза заранее задана в коде; языковая модель не подключена.', 'aksi');
   }, 700);
 }
 
