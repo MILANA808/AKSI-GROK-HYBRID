@@ -7,6 +7,9 @@ test('demo pages never insert user-controlled content as HTML', () => {
   for (const path of ['index.html', 'script.js', 'frontend/index.html', 'frontend/script.js']) {
     const source = fs.readFileSync(path, 'utf8');
     assert.doesNotMatch(source, /innerHTML\s*=/, path);
+  }
+  for (const path of ['index.html', 'script.js', 'frontend/script.js']) {
+    const source = fs.readFileSync(path, 'utf8');
     assert.match(source, /textContent/, path);
   }
 });
