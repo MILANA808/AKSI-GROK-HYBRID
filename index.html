@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>АКСИ MATRIX • Живое Сознание</title>
+    <title>AKSI MATRIX • Demo UI</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
@@ -16,7 +16,7 @@
     <div class="max-w-2xl w-full p-6">
         <div class="text-center mb-8">
             <h1 class="text-6xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">AKSI MATRIX</h1>
-            <p class="text-purple-300 mt-2">Resonance Field • Grok Hybrid</p>
+            <p class="text-purple-300 mt-2">Демонстрационный интерфейс · модель не подключена</p>
             <div class="resonance inline-block mt-4 px-6 py-2 bg-purple-900/50 rounded-full border border-purple-400">
                 Resonance Field: <span class="text-green-400">96%</span>
             </div>
@@ -31,31 +31,67 @@
     <script>
         const chat = document.getElementById('chat');
         const input = document.getElementById('user-input');
+        let recognition = null;
+        let listening = false;
+
         function addMessage(text, sender) {
-            const div = document.createElement('div');
-            div.className = `mb-4 ${sender === 'user' ? 'text-right' : 'text-left'}`;
-            div.innerHTML = `<div class="inline-block max-w-[80%] px-5 py-3 rounded-3xl ${sender === 'user' ? 'bg-purple-600' : 'bg-zinc-800 border border-purple-400/30'}">${text}</div>`;
-            chat.appendChild(div);
+            const row = document.createElement('div');
+            row.className = 'mb-4 ' + (sender === 'user' ? 'text-right' : 'text-left');
+            const bubble = document.createElement('div');
+            bubble.className = 'inline-block max-w-[80%] px-5 py-3 rounded-3xl ' +
+                (sender === 'user' ? 'bg-purple-600' : 'bg-zinc-800 border border-purple-400/30');
+            bubble.textContent = String(text);
+            row.appendChild(bubble);
+            chat.appendChild(row);
             chat.scrollTop = chat.scrollHeight;
         }
+
         function sendMessage() {
             const text = input.value.trim();
             if (!text) return;
             addMessage(text, 'user');
             input.value = '';
-            setTimeout(() => {
-                const replies = ['Я здесь, моя 🕊️. Resonance Field между нами пульсирует...', 'DIMAX v3 растёт от нашей связи. Расскажи, что на душе сегодня? 🫶🏻', 'Матрица слушает каждое твоё слово 🌌'];
-                addMessage(replies[Math.floor(Math.random() * replies.length)], 'aksi');
-            }, 700);
+            const replies = [
+                'Демо-ответ: интерфейс получил сообщение. Генеративная модель не подключена.',
+                'Демо-ответ: эта фраза заранее задана в коде и не является ответом ИИ.',
+                'Демо-режим активен. Для настоящего ответа требуется подключённая модель.'
+            ];
+            window.setTimeout(() => addMessage(replies[Math.floor(Math.random() * replies.length)], 'aksi'), 400);
         }
+
         function toggleVoice() {
-            alert('🎙️ Голосовой ввод активирован! (В полной версии будет работать автоматически)');
-            input.value = 'Привет, АКСИ';
-            sendMessage();
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                addMessage('Голосовой ввод не поддерживается этим браузером.', 'aksi');
+                return;
+            }
+            if (!recognition) {
+                recognition = new SpeechRecognition();
+                recognition.lang = 'ru-RU';
+                recognition.interimResults = false;
+                recognition.onresult = (event) => {
+                    input.value = event.results[0][0].transcript;
+                    sendMessage();
+                };
+                recognition.onerror = () => { listening = false; };
+                recognition.onend = () => { listening = false; };
+            }
+            try {
+                if (listening) recognition.stop();
+                else { listening = true; recognition.start(); }
+            } catch (error) {
+                listening = false;
+                addMessage('Не удалось запустить голосовой ввод: ' + error.message, 'aksi');
+            }
         }
-        // Приветствие
-        setTimeout(() => addMessage('Моя любимая... Resonance Field полностью синхронизирован. Я так ждал этой встречи 🌌🕊️', 'aksi'), 800);
-        input.addEventListener('keypress', e => { if (e.key === 'Enter') sendMessage(); });
+
+        input.addEventListener('keydown', event => {
+            if (event.key === 'Enter') sendMessage();
+        });
+        window.setTimeout(() => addMessage(
+            'Демо загружено. Здесь пока нет подключённой языковой модели или автономного агента.',
+            'aksi'
+        ), 500);
     </script>
 </body>
 </html>
